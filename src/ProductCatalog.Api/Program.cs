@@ -5,8 +5,16 @@ var builder = WebApplication.CreateBuilder(args);
 // Configuration de la connexion SQL Server
 var connectionString =
 builder.Configuration.GetConnectionString("CatalogDbConnection");
-builder.Services.AddDbContext<AppDbContext>(options =>
-options.UseSqlServer(connectionString));
+if (builder.Environment.IsEnvironment("Testing"))
+{
+    builder.Services.AddDbContext<AppDbContext>(options =>
+        options.UseInMemoryDatabase("ProductCatalogTestDb"));
+}
+else
+{
+    builder.Services.AddDbContext<AppDbContext>(options =>
+        options.UseSqlServer(connectionString));
+}
 // Activation d'Endpoints API Explorer & Swagger
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -58,3 +66,4 @@ app.MapDelete("/api/products/{id:int}", async (int id, AppDbContext db) =>
     return Results.NoContent();
 }).WithName("DeleteProduct");
 app.Run();
+public partial class Program { }

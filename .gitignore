@@ -8,3 +8,6 @@
 appsettings.Development.json
 .env
 appsettings.json
+**/TestResults/
+**/bin/
+**/obj/
